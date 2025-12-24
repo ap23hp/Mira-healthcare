@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MIRA Dashboard</title>
+
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/dashboard.css" />
+  </head>
+  <body>
+    <!-- HEADER -->
+    <header class="main-header">
+      <div class="container">
+        <div class="logo">
+          <img src="assets/mira-logo.png" alt="MIRA Logo" />
+        </div>
+
+        <nav class="nav-links">
+          <a href="index.html">Home</a>
+          <a href="#" class="active">Dashboard</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- DASHBOARD MAIN -->
+    <main class="dashboard">
+      <div class="container">
+        <h1>Automation Dashboard</h1>
+      <section class="top-overview">
+
+  <!-- ===== ROW 1 ===== -->
+
+  <!-- COL 1: SYSTEM HEARTBEAT -->
+  <div class="card heartbeat-panel">
+    <h3>🫀 System Heartbeat</h3>
+
+    <div class="health-row">
+      <span class="label">RPA Bots</span>
+      <div class="bar"><div class="fill success" style="width:96%"></div></div>
+      <span class="percent success">96%</span>
+    </div>
+
+    <div class="health-row">
+      <span class="label">APIs</span>
+      <div class="bar"><div class="fill warning" style="width:78%"></div></div>
+      <span class="percent warning">78%</span>
+    </div>
+
+    <div class="health-row">
+      <span class="label">Database</span>
+      <div class="bar"><div class="fill danger" style="width:42%"></div></div>
+      <span class="percent danger">42%</span>
+    </div>
+  </div>
+
+  <!-- COL 2: KPI 1 -->
+   <section class="fourkpi">
+  <div class="kpi-card success">
+    <div class="kpi-header">
+      <span class="kpi-icon">⚙️</span>
+      <span class="kpi-title">Automations Today</span>
+    </div>
+    <div class="kpi-value">1,248</div>
+    <div class="kpi-desc">Total workflows executed today</div>
+  </div>
+
+  <!-- COL 2: KPI 2 -->
+  <div class="kpi-card success">
+    <div class="kpi-header">
+      <span class="kpi-icon">✅</span>
+      <span class="kpi-title">Success Rate</span>
+    </div>
+    <div class="kpi-value">96%</div>
+    <div class="kpi-desc">Automations completed without errors</div>
+  </div>
+  <!-- COL 2: KPI 3 -->
+  <div class="kpi-card warning">
+    <div class="kpi-header">
+      <span class="kpi-icon">⚠️</span>
+      <span class="kpi-title">Failed Tasks</span>
+    </div>
+    <div class="kpi-value">12</div>
+    <div class="kpi-desc">Requires review or retry</div>
+  </div>
+
+  <!-- COL 2: KPI 4 -->
+  <div class="kpi-card info">
+    <div class="kpi-header">
+      <span class="kpi-icon">⏱️</span>
+      <span class="kpi-title">Avg Processing Time</span>
+    </div>
+    <div class="kpi-value">2.4s</div>
+    <div class="kpi-desc">Per automation workflow</div>
+  </div>
+  </section>
+  <!-- COL 3: LINE CHART -->
+  <div class="chart-card">
+    <h3>Automation Runs (Last 7 Days)</h3>
+    <canvas id="automationChart"></canvas>
+  </div>
+
+  <!-- ===== ROW 2 ===== -->
+
+  <!-- COL 1: HEALTH TIMELINE -->
+  <div class="card health-timeline">
+    <h3>System Health Timeline</h3>
+    <ul>
+      <li class="danger">
+        <span class="dot"></span>
+        <div>
+          <strong>Database connection failed</strong>
+          <p>2 minutes ago</p>
+        </div>
+      </li>
+
+      <li class="warning">
+        <span class="dot"></span>
+        <div>
+          <strong>API latency increased</strong>
+          <p>10 minutes ago</p>
+        </div>
+      </li>
+
+      <li class="success">
+        <span class="dot"></span>
+        <div>
+          <strong>All bots running normally</strong>
+          <p>25 minutes ago</p>
+        </div>
+      </li>
+    </ul>
+  </div>
+
+
+  <!-- COL 2: QUEUE + DONUT -->
+  <div class="card stack">
+
+    <div class="queue-card">
+      <h3>⚙️ Automation Queue</h3>
+      <ul class="queue-list">
+        <li class="running"><span>Patient Billing Check</span><span>Running</span></li>
+        <li class="queued"><span>No-Show Reminder</span><span>Queued</span></li>
+        <li class="running"><span>Report Sync</span><span>Running</span></li>
+        <li class="waiting"><span>Feedback Survey</span><span>Waiting</span></li>
+      </ul>
+    </div>
+
+  </div>
+    <!-- COL 3: DONUT -->
+<div class="chart-card">
+      <h3>Automation Type Distribution</h3>
+      <canvas id="typeChart"></canvas>
+    </div>
+</section>
+<section class="bottom-grid">
+
+        <!-- STATUS TABLE -->
+        <section class="status-section">
+          <h2>Recent Automation Runs</h2>
+
+          <table class="status-table">
+            <thead>
+              <tr>
+                <th>Automation</th>
+                <th>Type</th>
+                <th>Status</th>
+                <th>Last Run</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Patient Billing Check</td>
+                <td>RPA</td>
+                <td class="success">Success</td>
+                <td>2 mins ago</td>
+              </tr>
+              <tr>
+                <td>No-Show Reminder</td>
+                <td>AI</td>
+                <td class="failed">Failed</td>
+                <td>10 mins ago</td>
+              </tr>
+              <tr>
+                <td>Test Result Notification</td>
+                <td>RPA</td>
+                <td class="success">Success</td>
+                <td>15 mins ago</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+<!-- MOBILE ACTIVITY LIST -->
+<div class="activity-list">
+  <div class="activity-card success">
+    <div class="activity-header">
+      <span class="activity-title">Patient Billing Check</span>
+      <span class="status-badge success">Success</span>
+    </div>
+    <div class="activity-meta">
+      <span>RPA Automation</span>
+      <span>2 mins ago</span>
+    </div>
+  </div>
+
+  <div class="activity-card failed">
+    <div class="activity-header">
+      <span class="activity-title">No-Show Reminder</span>
+      <span class="status-badge failed">Failed</span>
+    </div>
+    <div class="activity-meta">
+      <span>AI Automation</span>
+      <span>10 mins ago</span>
+    </div>
+  </div>
+
+  <div class="activity-card success">
+    <div class="activity-header">
+      <span class="activity-title">Test Result Notification</span>
+      <span class="status-badge success">Success</span>
+    </div>
+    <div class="activity-meta">
+      <span>RPA Automation</span>
+      <span>15 mins ago</span>
+    </div>
+  </div>
+</div>
+
+        <!-- ALERTS -->
+        <section class="alerts-section">
+          <h2>System Alerts</h2>
+
+      <div class="alert warning">
+  ⚠️ Billing automation failed for Patient ID #4582
+</div>
+
+<div class="alert info">
+  ℹ️ API response time increased
+</div>
+<div class="alert error">
+    ❌ Automation engine stopped due to database connection failure
+  </div>
+<div class="alert info">
+  ℹ️ API response time increased
+</div>
+
+      <div class="alert warning">
+  ⚠️ Billing automation failed for Patient ID #4582
+</div>
+        </section>
+        </section>
+      </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/dashboard.js"></script>
+  </body>
+</html>

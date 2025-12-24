@@ -1,0 +1,474 @@
+/* =========================================================
+   DASHBOARD BASE
+========================================================= */
+
+.dashboard {
+  padding: 1rem 0;
+}
+
+.dashboard .container {
+  max-width: 1200px;
+}
+
+.dashboard h1 {
+  font-size: 2rem;
+  margin-bottom: 0.75rem;
+  color: var(--color-text-dark);
+}
+.activity-list {
+  display: none;
+}
+ .alerts-section h2{
+margin: 1.5rem 0 0.8rem;
+ }   
+
+
+.top-overview {
+ display: grid;
+  grid-template-columns: 1.3fr 1.4fr 1.3fr;
+  gap: 0.8rem;
+  align-items: start;
+  padding-bottom:0;
+  padding-top: 0.5rem;
+}
+.alerts-section {
+  max-height: 400px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+/* =========================================================
+   SHARED CARD STYLE
+========================================================= */
+
+.card {
+  background: var(--color-white);
+  border-radius: 14px;
+  padding: 1.2rem;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.06);
+}
+
+
+/* =========================================================
+   SYSTEM HEARTBEAT
+========================================================= */
+
+.heartbeat-panel h3 {
+  margin-bottom: 1rem;
+}
+
+.health-row {
+  display: grid;
+  grid-template-columns: 90px 1fr 50px;
+  gap: 0.6rem;
+  align-items: center;
+  margin-bottom: 0.8rem;
+}
+
+.label {
+  font-size: 0.85rem;
+}
+
+.bar {
+  height: 8px;
+  background: #e5e7eb;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.fill {
+  height: 100%;
+  border-radius: 6px;
+}
+
+.fill.success { background: #22c55e; }
+.fill.warning { background: #f59e0b; }
+.fill.danger  { background: #ef4444; }
+
+.percent {
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.percent.success { color: #16a34a; }
+.percent.warning { color: #f59e0b; }
+.percent.danger  { color: #ef4444; }
+
+
+/* =========================================================
+   SYSTEM HEALTH TIMELINE
+========================================================= */
+
+.health-timeline h3 {
+  margin-bottom: 0.8rem;
+}
+
+.health-timeline ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.health-timeline li {
+  display: flex;
+  gap: 0.6rem;
+  margin-bottom: 0.9rem;
+}
+
+.health-timeline .dot {
+  width: 10px;
+  height: 10px;
+  margin-top: 6px;
+  border-radius: 50%;
+}
+
+.health-timeline li.success .dot { background: #22c55e; }
+.health-timeline li.warning .dot { background: #f59e0b; }
+.health-timeline li.danger  .dot { background: #ef4444; }
+
+.health-timeline strong {
+  font-size: 0.85rem;
+}
+
+.health-timeline p {
+  font-size: 0.75rem;
+  color: var(--color-text-light);
+}
+
+
+/* =========================================================
+   KPI CARDS
+========================================================= */
+/* KPI GROUP (4 cards together) */
+.fourkpi {
+    padding-top: 0;
+    padding-bottom: 0;
+
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* 2x2 grid */
+  gap: 0.8rem;
+  align-content: start; /* stretch band */
+}
+
+.kpi-card {
+  background: var(--color-white);
+  padding: 0.7rem 0.85rem;
+  border-radius: 12px;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.06);
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* 👈 height compact */
+  min-height: 92px;        /* 👈 IMPORTANT */
+}
+.kpi-header {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.78rem;
+  color: var(--color-text-light);
+  margin-bottom: 0.2rem;
+}
+
+.kpi-value {
+  font-size: 1.45rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.kpi-desc {
+  font-size: 0.72rem;
+  color: var(--color-text-light);
+}
+
+
+.kpi-card.success { border-left: 4px solid #22c55e; }
+.kpi-card.warning { border-left: 4px solid #f97316; }
+.kpi-card.info    { border-left: 4px solid var(--color-primary); }
+
+
+/* =========================================================
+   AUTOMATION QUEUE
+========================================================= */
+
+.queue-card h3 {
+  font-size: 1.05rem;
+  margin-bottom: 0.8rem;
+}
+
+.queue-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.queue-list li {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid #eef2f7;
+}
+
+.queue-list li:last-child {
+  border-bottom: none;
+}
+
+.queue-list li.running span:last-child {
+  color: #15803d;
+}
+
+.queue-list li.queued span:last-child {
+  color: #1d4ed8;
+}
+
+.queue-list li.waiting span:last-child {
+  color: #92400e;
+}
+
+
+/* =========================================================
+   CHARTS
+========================================================= */
+
+.chart-card {
+  background: var(--color-white);
+  padding: 1.2rem;
+  border-radius: 12px;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.06);
+}
+
+.chart-card canvas {
+  max-height: 180px;
+}
+
+.card.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+
+/* =========================================================
+   RECENT ACTIVITY
+========================================================= */
+.status-section{
+    padding:0;
+}
+.status-section h2 {
+  margin: 1.5rem 0 0.8rem;
+}
+
+.status-table {
+  width: 100%;
+  background: var(--color-white);
+  border-collapse: collapse;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.status-table th,
+.status-table td {
+  padding: 0.9rem;
+  font-size: 0.9rem;
+}
+
+.status-table thead {
+  background: var(--color-primary-light);
+  color: var(--color-white);
+}
+
+.status-table tbody tr:hover {
+  background: #f8fbff;
+}
+
+
+/* =========================================================
+   ALERTS
+========================================================= */
+
+.alert {
+  padding: 0.8rem 1rem;
+  border-radius: 10px;
+  margin-bottom: 0.6rem;
+  font-size: 0.85rem;
+}
+
+.alert.warning {
+  background: #fff3cd;
+  border-left: 4px solid #f59e0b;
+}
+
+.alert.info {
+  background: #d6dffd;
+  border-left: 4px solid var(--color-primary);
+}
+
+.alert.error {
+  background: #fde2e2;
+  border-left: 4px solid var(--color-accent-danger);
+}
+
+/* =========================================================
+   MOBILE ACTIVITY CARDS (FIX)
+========================================================= */
+
+.activity-list {
+  margin-top: 1rem;
+}
+
+.activity-card {
+  background: var(--color-white);
+  border-radius: 12px;
+  padding: 0.9rem 1rem;
+  margin-bottom: 0.7rem;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+  border-left: 4px solid transparent;
+}
+
+.activity-card.success {
+  border-left-color: #22c55e;
+}
+
+.activity-card.failed {
+  border-left-color: #ef4444;
+}
+
+.activity-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.3rem;
+}
+
+.activity-title {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.status-badge {
+  font-size: 0.7rem;
+  padding: 0.2rem 0.5rem;
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.status-badge.success {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.status-badge.failed {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.activity-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  color: var(--color-text-light);
+}
+
+/* =========================================================
+   TABLET (768px – 1023px)
+========================================================= */
+
+@media (max-width: 1023px) {
+  .top-overview {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+
+
+/* =========================================================
+   BOTTOM GRID: RECENT + ALERTS
+========================================================= */
+
+.bottom-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr; /* table wider than alerts */
+  gap: 1rem;
+  padding-top: 0;
+  padding-bottom: 0;
+  align-items: center;
+}
+.bottom-grid h2 {
+  font-size: 1.35rem;
+  /* margin-bottom: 0.75rem; */
+}
+
+/* Alerts column tighter */
+.alerts-section .alert {
+  margin-bottom: 0.6rem;
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 1023px) {
+  .bottom-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Hide scrollbar but keep scroll working */
+* {
+  scrollbar-width: none;    
+  -ms-overflow-style: none;  
+}
+
+*::-webkit-scrollbar {
+  display: none;              
+}
+
+
+/* ================================
+   TABLET (768–1199)
+================================ */
+@media (max-width: 1199px) {
+  .top-overview {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .bottom-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ================================
+   MOBILE (≤767)
+================================ */
+@media (max-width: 767px) {
+
+  .dashboard h1 {
+    text-align: center;
+    font-size: 1.6rem;
+  }
+
+  .top-overview {
+    grid-template-columns: 1fr;
+  }
+
+  .fourkpi {
+    grid-template-columns: 1fr;
+  }
+
+  .status-table {
+    display: none;
+  }
+
+  .activity-list {
+    display: block;
+    margin-top: 1rem;
+  }
+}
+
+/* ================================
+   HIDE SCROLLBAR (SAFE)
+================================ */
+.alerts-section::-webkit-scrollbar {
+  display: none;
+}
